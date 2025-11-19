@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>oiia cat</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.8) 50%, rgba(230, 230, 255, 1) 100%),
+                linear-gradient(135deg, #c7d3ff 0%, #f3e7ff 100%);
+            background-size: cover;
+            color: #222;
+        }
+
+        .oiia-cat-container {
+            text-align: center;
+            padding: 2rem;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 24px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+            max-width: 420px;
+            width: calc(100% - 2rem);
+        }
+
+        .oiia-cat-container img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto 1.5rem auto;
+            border-radius: 18px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .oiia-cat-title {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .oiia-cat-subtitle {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <main class="oiia-cat-container">
+        <h1 class="oiia-cat-title">oiia cat</h1>
+        <p class="oiia-cat-subtitle">Sit back, relax, and loop the vibes.</p>
+        <img src="{{ url_for('static', filename='1.gif') }}" alt="oiia cat gif">
+        <audio src="{{ url_for('static', filename='1.mp3') }}" autoplay loop controls>
+            Your browser does not support the audio element.
+        </audio>
+    </main>
+</body>
+</html>

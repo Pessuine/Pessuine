@@ -69,6 +69,20 @@ def tools_index():
 
     # 渲染小工具页面模板
     return render_template('tools_index.html', already_run_days=already_run_days, all_visits=all_visits)
+
+# oiia cat 页面路由
+@app.route('/oiia-cat')
+def oiia_cat():
+    global all_visits
+
+    now = datetime.now()
+    already_run_days = (now - setup_date).days + 1
+
+    all_visits += 1
+    with open(visits_file, 'w') as file:
+        file.write(str(all_visits))
+
+    return render_template('oiia_cat.html', already_run_days=already_run_days, all_visits=all_visits)
 # 应用启动
 if __name__ == '__main__':
     app.run(port="8080")
